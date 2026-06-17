@@ -1,0 +1,15 @@
+steps:
+- name: 'gcr.io/cloud-builders/docker'
+  args:
+  - build
+  - -f
+  - apps/ligax-healthcare-ui/Dockerfile
+  - -t
+  - us-central1-docker.pkg.dev/ligax-dev-healthcare-pf-001/ligax-healthcare/ligax-healthcare-ui:latest
+  - .
+images:
+- us-central1-docker.pkg.dev/ligax-dev-healthcare-pf-001/ligax-healthcare/ligax-healthcare-ui:latest
+options:
+  machineType: E2_HIGHCPU_8
+  logging: LEGACY
+timeout: 1200s
